@@ -185,3 +185,5 @@ details p { font: 500 15px/1.5 var(--f); color: var(--m); margin-top: 8px; }
   .cap-kit .cap-livro span { max-width: 58px; font-size: 10.5px; }
 }
 body:has(.cookie-banner:not([hidden])) { padding-bottom: 220px; }
+.cap-modulos > .cap-bonus { background: #FEFCE8; border: 2px dashed #CA8A04; }
+.cap-modulos > .cap-bonus b { background: #CA8A04; color: #fff; }
