@@ -3,16 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IA pro Negócio</title>
+<title>Materiais grátis | IA pro Negócio</title>
+<meta name="description" content="Prompts, checklist, calculadora e modelos prontos para usar a IA no seu negócio. Grátis.">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://gctech.pro/ia/gratis/5-prompts-whatsapp/">
-<meta http-equiv="refresh" content="0; url=gratis/5-prompts-whatsapp/?utm_medium=social&amp;utm_campaign=ia_pro_negocio&amp;utm_content=bio">
-<script>
-  // Link curto da bio (gctech.pro/ia): leva aos 5 prompts grátis, mantendo as UTMs de quem chegou.
-  location.replace("gratis/5-prompts-whatsapp/" + (location.search || "?utm_medium=social&utm_campaign=ia_pro_negocio&utm_content=bio"));
-</script>
+<link rel="canonical" href="https://gctech.pro/ia/">
+<link rel="icon" type="image/png" href="marca/icone-256px.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="captura.css?v=2026112503">
+<style>
+  /* Página do link do perfil (gctech.pro/ia): um botão para cada material grátis. */
+  .hub-lista { display: grid; gap: 10px; }
+  .hub-item { display: flex; gap: 14px; align-items: center; background: #fff; border: 1px solid #CBD5E1; border-radius: 16px; padding: 14px; text-decoration: none; color: var(--t); min-height: 76px; }
+  .hub-item:focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
+  .hub-item b { flex: 0 0 52px; height: 52px; border-radius: 12px; background: var(--p); color: var(--s); font: 800 22px/52px var(--h); text-align: center; }
+  .hub-item.alerta b { color: #FCA5A5; }
+  .hub-item span { flex: 1; font: 500 14.5px/1.4 var(--f); color: var(--m); }
+  .hub-item strong { display: block; font: 800 16.5px/1.25 var(--h); color: var(--p); margin-bottom: 2px; }
+  .hub-item i { font-style: normal; font: 800 22px var(--h); color: var(--a); }
+  .hub-kit { background: var(--p); border-color: var(--p); }
+  .hub-kit strong { color: #fff; }
+  .hub-kit span { color: #BAE6FD; }
+  .hub-kit b { background: var(--s); color: var(--p); }
+  .hub-kit i { color: var(--s); }
+  .cap-heroi { padding-bottom: 30px; }
+</style>
 </head>
 <body>
-<p><a href="gratis/5-prompts-whatsapp/">Abrir os 5 prompts grátis</a></p>
+<main class="cap">
+  <section class="cap-heroi">
+    <div class="cap-topo"><span class="cap-selo cap-selo-claro"><i></i>IA PRO NEGÓCIO</span><span class="cap-tag-vidro">GRÁTIS</span></div>
+    <h1>Materiais <mark>grátis</mark> para o seu negócio</h1>
+    <p>Escolha o que você viu no vídeo. Chega no seu e-mail na hora.</p>
+  </section>
+
+  <section class="cap-pad cap-gap12">
+    <nav class="hub-lista" aria-label="Materiais grátis">
+      <a class="hub-item" data-destino="gratis/5-prompts-whatsapp/" href="gratis/5-prompts-whatsapp/"><b>5</b><span><strong>5 prompts para responder cliente</strong>Para colar no ChatGPT grátis e responder no WhatsApp.</span><i aria-hidden="true">›</i></a>
+      <a class="hub-item alerta" data-destino="gratis/checklist-anti-golpe/" href="gratis/checklist-anti-golpe/"><b>!</b><span><strong>Checklist anti-golpe</strong>Pix agendado, WhatsApp clonado e boleto falso, numa folha só.</span><i aria-hidden="true">›</i></a>
+      <a class="hub-item" data-destino="gratis/calculadora-de-preco/" href="gratis/calculadora-de-preco/"><b>R$</b><span><strong>Calculadora de preço</strong>Planilha que mostra o preço que cobre custo, tempo e taxa.</span><i aria-hidden="true">›</i></a>
+      <a class="hub-item" data-destino="gratis/30-ideias-de-post/" href="gratis/30-ideias-de-post/"><b>30</b><span><strong>30 ideias de post</strong>Uma ideia por dia para quando você não sabe o que postar.</span><i aria-hidden="true">›</i></a>
+      <a class="hub-item" data-destino="gratis/mensagens-de-ausencia/" href="gratis/mensagens-de-ausencia/"><b>6</b><span><strong>Mensagens de ausência</strong>Para o WhatsApp Business responder sozinho fora do horário.</span><i aria-hidden="true">›</i></a>
+      <a class="hub-item" data-destino="gratis/avaliacao-no-google/" href="gratis/avaliacao-no-google/"><b>★</b><span><strong>Como pedir avaliação no Google</strong>O passo a passo e a mensagem pronta, sem parecer chato.</span><i aria-hidden="true">›</i></a>
+      <a class="hub-item hub-kit" data-destino="kit-ia-pro-negocio/" href="kit-ia-pro-negocio/"><b>30</b><span><strong>Kit IA pro Negócio completo</strong>30 prompts, 5 passo a passos e 20 mensagens prontas.</span><i aria-hidden="true">›</i></a>
+    </nav>
+  </section>
+
+  <footer class="cap-rod footer-bottom">IA pro Negócio · por Gustavo, GC Tech · CNPJ 34.259.817/0001-09 · <a href="../politica-de-privacidade/#ia-pro-negocio">Política de privacidade</a></footer>
+</main>
+<script>
+  // Repassa as UTMs de quem chegou (bio de cada rede) para a página do material.
+  (function () {
+    var q = location.search || "?utm_medium=social&utm_campaign=ia_pro_negocio&utm_content=bio";
+    document.querySelectorAll("[data-destino]").forEach(function (a) { a.href = a.getAttribute("data-destino") + q; });
+  })();
+</script>
+<script src="../assets/js/consent.js?v=2026100103" defer></script>
+<script src="../assets/js/analytics.js?v=2026111901" defer></script>
 </body>
 </html>
