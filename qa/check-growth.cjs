@@ -98,8 +98,8 @@ for (const route of ['cftv', 'redes-wifi', 'computadores', 'dispositivos', 'empr
 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(item => item[1]);
-assert.equal(urls.length, 18);
-assert.equal(new Set(urls).size, 18);
+assert.equal(urls.length, 19);
+assert.equal(new Set(urls).size, 19);
 assert(fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('href="sites/"'), 'home links to sites landing');
 assert(fs.readFileSync(path.join(root, 'sites/index.html'), 'utf8').includes('href="portfolio/"'), 'sites page links to portfolio');
 const portfolio = fs.readFileSync(path.join(root, 'sites/portfolio/index.html'), 'utf8');
@@ -193,4 +193,4 @@ for (const url of urls) {
     }
   }
 }
-console.log('PASS: consentimento básico, anúncios negados, isolamento GA4, eventos/duplicação/URLs, campanhas, 18 páginas indexáveis, 5 templates noindex com briefings, estruturas distintas, interações, schema, FAQs do site e links locais.');
+console.log('PASS: consentimento básico, anúncios negados, isolamento GA4, eventos/duplicação/URLs, campanhas, 19 páginas indexáveis, 5 templates noindex com briefings, estruturas distintas, interações, schema, FAQs do site e links locais.');
