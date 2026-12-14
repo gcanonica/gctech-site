@@ -25,7 +25,7 @@
       if (link.classList.contains("whatsapp-float") || link.classList.contains("whats-float")) {
         link.setAttribute("aria-label", lead.label);
         link.setAttribute("title", lead.label);
-      } else {
+      } else if (!link.closest("header")) {
         link.textContent = lead.label;
       }
       link.setAttribute("href", href);
