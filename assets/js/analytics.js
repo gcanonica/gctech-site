@@ -21,16 +21,18 @@
   var incoming = new URL(window.location.href);
   // Catálogo controlado em docs/campaigns.csv: regex genérica também aceitaria nomes/telefones.
   var campaignValues = {
-    utm_source: ["instagram", "facebook", "whatsapp", "google", "material_impresso"],
-    utm_medium: ["social", "referral", "organic", "offline"],
-    utm_content: ["bio", "post_servicos", "status", "indicacao", "site", "cartao", "cftv", "sites"]
+    utm_source: ["instagram", "facebook", "whatsapp", "google", "google_business_profile", "meta", "youtube", "tiktok", "material_impresso"],
+    utm_medium: ["social", "paid_social", "cpc", "video", "referral", "organic", "offline"],
+    utm_content: ["bio", "post_servicos", "status", "indicacao", "site", "cartao", "cftv", "sites", "local_profile", "almirante_tamandare", "colombo", "itaperucu", "rio_branco_do_sul", "dispositivos", "consoles", "computadores"]
   };
   Object.keys(campaignValues).forEach(function (name) {
     var value = incoming.searchParams.get(name);
     if (campaignValues[name].indexOf(value) !== -1) pageUrl.searchParams.set(name, value);
   });
+  var content = incoming.searchParams.get("utm_content");
+  if (content && !pageUrl.searchParams.has("utm_content") && /^(?:hook|var|ad|criativo)_[a-z0-9_-]{2,24}$/.test(content)) pageUrl.searchParams.set("utm_content", content);
   var campaign = incoming.searchParams.get("utm_campaign");
-  if (campaign === "perfil_empresa" || /^gc_tech_20\d{2}(0[1-9]|1[0-2])$/.test(campaign)) pageUrl.searchParams.set("utm_campaign", campaign);
+  if (campaign === "perfil_empresa" || campaign === "local_profile" || /^gc_tech_20\d{2}(0[1-9]|1[0-2])$/.test(campaign) || /^gc_tech_(?:ads|local|search|meta|yt|short)_[a-z0-9_]{2,32}$/.test(campaign)) pageUrl.searchParams.set("utm_campaign", campaign);
   // Preserva IDs automáticos do Google Ads apenas depois do aceite de Estatísticas.
   ["gclid", "gbraid", "wbraid"].forEach(function (name) {
     var clickId = incoming.searchParams.get(name);
@@ -78,7 +80,7 @@
     if (isPhone) window.gtag("event", "phone_click", parameters);
   });
 
-  var serviceMatch = window.location.pathname.match(/^\/(cftv|redes-wifi|computadores|dispositivos|empresas|sites)(?:\/|$)/);
+  var serviceMatch = window.location.pathname.match(/^\/(cftv|redes-wifi|computadores|dispositivos|empresas|sites|almirante-tamandare|colombo|itaperucu|rio-branco-do-sul)(?:\/|$)/);
   if (serviceMatch) {
     window.gtag("event", "service_page_view", {
       service_path: window.location.pathname,

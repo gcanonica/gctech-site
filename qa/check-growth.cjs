@@ -68,6 +68,14 @@ assert.equal(config[2].page_location, 'https://gctech.pro/?utm_source=facebook&u
 assert(!JSON.stringify(home.window.dataLayer).includes('private'));
 const paid = analytics('https://gctech.pro/?gclid=TesTER-123&gbraid=TestGBraid-123&wbraid=TestWBraid-123&utm_term=private@example.com');
 assert.equal(configuration(paid)[2].page_location, 'https://gctech.pro/?gclid=TesTER-123&gbraid=TestGBraid-123&wbraid=TestWBraid-123');
+const gbp = analytics('https://gctech.pro/?utm_source=google_business_profile&utm_medium=organic&utm_campaign=local_profile');
+assert.equal(configuration(gbp)[2].page_location, 'https://gctech.pro/?utm_source=google_business_profile&utm_medium=organic&utm_campaign=local_profile');
+const paidCampaign = analytics('https://gctech.pro/almirante-tamandare/?utm_source=meta&utm_medium=paid_social&utm_campaign=gc_tech_meta_tamandare&utm_content=hook_01&gclid=TesTER-123');
+assert.equal(configuration(paidCampaign)[2].page_location, 'https://gctech.pro/almirante-tamandare/?utm_source=meta&utm_medium=paid_social&utm_content=hook_01&utm_campaign=gc_tech_meta_tamandare&gclid=TesTER-123');
+const videoCampaign = analytics('https://gctech.pro/dispositivos/?utm_source=youtube&utm_medium=video&utm_campaign=gc_tech_yt_consoles&utm_content=var_ps5');
+assert.equal(configuration(videoCampaign)[2].page_location, 'https://gctech.pro/dispositivos/?utm_source=youtube&utm_medium=video&utm_content=var_ps5&utm_campaign=gc_tech_yt_consoles');
+const tiktokCampaign = analytics('https://gctech.pro/computadores/?utm_source=tiktok&utm_medium=video&utm_campaign=gc_tech_short_ssd&utm_content=hook_02');
+assert.equal(configuration(tiktokCampaign)[2].page_location, 'https://gctech.pro/computadores/?utm_source=tiktok&utm_medium=video&utm_content=hook_02&utm_campaign=gc_tech_short_ssd');
 const unsafe = analytics('https://gctech.pro/?utm_source=joao&utm_medium=41995372084&utm_campaign=ana&utm_content=joao&utm_term=41995372084&utm_id=41995372084&gclid=41995372084');
 assert.equal(configuration(unsafe)[2].page_location, 'https://gctech.pro/');
 const referring = analytics('https://gctech.pro/', 'https://referrer.example/cliente/joao.silva%40example.com?phone=41995372084');
@@ -87,7 +95,7 @@ const count = home.window.dataLayer.length;
 vm.runInContext(source, home.context);
 assert.equal(home.window.dataLayer.length, count, 'carregamento duplicado');
 assert.equal(home.scripts.length, 1);
-for (const route of ['cftv', 'redes-wifi', 'computadores', 'dispositivos', 'empresas/suporte-ti', 'sites/criacao-de-sites', 'sites/sites-sob-medida', 'sites/portfolio']) {
+for (const route of ['cftv', 'redes-wifi', 'computadores', 'dispositivos', 'empresas/suporte-ti', 'sites/criacao-de-sites', 'sites/sites-sob-medida', 'sites/portfolio', 'almirante-tamandare', 'colombo', 'itaperucu', 'rio-branco-do-sul']) {
   const state = analytics('https://gctech.pro/' + route + '/');
   assert.equal(events(state)[0][1], 'service_page_view');
   click(state, 'https://api.whatsapp.com/send?phone=5541995372084', '.whats-float');
@@ -98,8 +106,8 @@ for (const route of ['cftv', 'redes-wifi', 'computadores', 'dispositivos', 'empr
 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(item => item[1]);
-assert.equal(urls.length, 19);
-assert.equal(new Set(urls).size, 19);
+assert.equal(urls.length, 20);
+assert.equal(new Set(urls).size, 20);
 assert(fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('href="sites/"'), 'home links to sites landing');
 assert(fs.readFileSync(path.join(root, 'sites/index.html'), 'utf8').includes('href="portfolio/"'), 'sites page links to portfolio');
 const portfolio = fs.readFileSync(path.join(root, 'sites/portfolio/index.html'), 'utf8');
@@ -171,7 +179,7 @@ for (const url of urls) {
   assert(!/<meta[^>]*name="robots"[^>]*noindex/i.test(html), pathname);
   assert(!html.includes('googletagmanager.com/gtag/js'), 'carregador inline: ' + pathname);
   assert(!/\bgtag\s*\(/.test(html), 'config inline: ' + pathname);
-  assert.equal((html.match(/src="[^"]*assets\/js\/analytics\.js[^"]*"/g) || []).length, 1, pathname);
+  assert.equal((html.match(/src="[^"]*assets\/js\/analytics\.js\?v=2026121601"/g) || []).length, 1, 'analytics version: ' + pathname);
   assert.equal((html.match(/src="[^"]*assets\/js\/consent\.js[^"]*"/g) || []).length, 1, pathname);
   assert(html.indexOf('assets/js/consent.js') < html.indexOf('assets/js/analytics.js'), 'ordem do consentimento: ' + pathname);
   for (const script of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(script[1]);
@@ -182,7 +190,7 @@ for (const url of urls) {
     if (targetUrl.pathname.endsWith('/')) target = path.join(target, 'index.html');
     assert(fs.existsSync(target), pathname + ' -> ' + item[1]);
   }
-  if (['/rio-branco-do-sul/', '/itaperucu/', '/colombo/'].includes(pathname)) {
+  if (['/rio-branco-do-sul/', '/itaperucu/', '/almirante-tamandare/', '/colombo/'].includes(pathname)) {
     for (const service of ['computadores', 'dispositivos', 'cftv', 'redes-wifi']) assert(html.includes('href="../' + service + '/"'), pathname);
     for (const faq of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
       const data = JSON.parse(faq[1]);
@@ -193,4 +201,4 @@ for (const url of urls) {
     }
   }
 }
-console.log('PASS: consentimento básico, anúncios negados, isolamento GA4, eventos/duplicação/URLs, campanhas, 19 páginas indexáveis, 5 templates noindex com briefings, estruturas distintas, interações, schema, FAQs do site e links locais.');
+console.log('PASS: consentimento básico, anúncios negados, isolamento GA4, eventos/duplicação/URLs, campanhas, 20 páginas indexáveis, 6 templates noindex com briefings, estruturas distintas, interações, schema, FAQs do site e links locais.');

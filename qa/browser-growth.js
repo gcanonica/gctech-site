@@ -6,7 +6,7 @@ async page => {
     externalAnalytics.push(route.request().url());
     return route.abort();
   });
-  const paths = ['/', '/cftv/', '/redes-wifi/', '/computadores/', '/dispositivos/', '/empresas/', '/sites/', '/empresas/suporte-ti/', '/sites/criacao-de-sites/', '/sites/sites-sob-medida/', '/rio-branco-do-sul/', '/itaperucu/', '/colombo/', '/avaliacoes/', '/sobre/', '/politica-de-privacidade/', '/termos/'];
+  const paths = ['/', '/cftv/', '/redes-wifi/', '/computadores/', '/dispositivos/', '/empresas/', '/sites/', '/empresas/suporte-ti/', '/sites/criacao-de-sites/', '/sites/landing-page/', '/sites/portfolio/', '/sites/sites-sob-medida/', '/rio-branco-do-sul/', '/itaperucu/', '/almirante-tamandare/', '/colombo/', '/avaliacoes/', '/sobre/', '/politica-de-privacidade/', '/termos/'];
   for (const pathname of paths) {
     await page.setViewportSize({ width: 390, height: 844 });
     const response = await page.goto('http://127.0.0.1:8771' + pathname, { waitUntil: 'networkidle' });
@@ -28,7 +28,7 @@ async page => {
     await page.setViewportSize({ width, height: 900 });
     check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'home ' + width);
   }
-  for (const route of ['computadores', 'dispositivos', 'cftv', 'redes-wifi', 'empresas', 'sites', 'empresas/suporte-ti', 'sites/criacao-de-sites', 'sites/sites-sob-medida']) {
+  for (const route of ['computadores', 'dispositivos', 'cftv', 'redes-wifi', 'empresas', 'sites', 'empresas/suporte-ti', 'sites/criacao-de-sites', 'sites/sites-sob-medida', 'rio-branco-do-sul', 'itaperucu', 'almirante-tamandare', 'colombo']) {
     await page.goto('http://127.0.0.1:8771/' + route + '/', { waitUntil: 'networkidle' });
     const cta = page.locator('.button-whatsapp, .btn-whats').first();
     const href = new URL(await cta.getAttribute('href'));
@@ -62,5 +62,5 @@ async page => {
   await page.screenshot({ path: reports + '/2026-10-01-home-final-mobile.png', fullPage: true });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.screenshot({ path: reports + '/2026-10-01-home-final-desktop.png', fullPage: true });
-  return { result: 'PASS', pages: 17, homeWidths: [360, 390, 768, 1280], serviceCTAs: 9, productionSimulation: '1 clique, 0 lead falso; coleta externa bloqueada' };
+  return { result: 'PASS', pages: paths.length, homeWidths: [360, 390, 768, 1280], serviceCTAs: 13, productionSimulation: '1 clique, 0 lead falso; coleta externa bloqueada' };
 }
