@@ -95,7 +95,7 @@ const count = home.window.dataLayer.length;
 vm.runInContext(source, home.context);
 assert.equal(home.window.dataLayer.length, count, 'carregamento duplicado');
 assert.equal(home.scripts.length, 1);
-for (const route of ['cftv', 'redes-wifi', 'computadores', 'dispositivos', 'empresas/suporte-ti', 'sites/criacao-de-sites', 'sites/sites-sob-medida', 'sites/portfolio', 'almirante-tamandare', 'colombo', 'itaperucu', 'rio-branco-do-sul']) {
+for (const route of ['atendimento', 'cftv', 'redes-wifi', 'computadores', 'dispositivos', 'empresas/suporte-ti', 'sites/criacao-de-sites', 'sites/sites-sob-medida', 'sites/portfolio', 'almirante-tamandare', 'colombo', 'itaperucu', 'rio-branco-do-sul']) {
   const state = analytics('https://gctech.pro/' + route + '/');
   assert.equal(events(state)[0][1], 'service_page_view');
   click(state, 'https://api.whatsapp.com/send?phone=5541995372084', '.whats-float');
@@ -103,6 +103,14 @@ for (const route of ['cftv', 'redes-wifi', 'computadores', 'dispositivos', 'empr
   assert.equal(events(state).at(-1)[2].service_name, route.split('/')[0]);
   assert(!events(state).some(item => ['request_quote', 'generate_lead', 'purchase', 'whatsapp_click'].includes(item[1])));
 }
+const atendimentoState = analytics('https://gctech.pro/atendimento/');
+click(atendimentoState, 'https://app.reparohub.com/agendar/gc-tech', '.lk-actions');
+assert.equal(events(atendimentoState).at(-1)[1], 'click_agendar_visita');
+assert.equal(events(atendimentoState).at(-1)[2].link_location, 'atendimento_hub');
+assert.equal(events(atendimentoState).at(-1)[2].service_name, 'atendimento');
+click(atendimentoState, 'https://app.reparohub.com/login', '.lk-actions');
+assert.equal(events(atendimentoState).at(-1)[1], 'click_acompanhar_os');
+assert.equal(events(atendimentoState).at(-1)[2].link_location, 'atendimento_hub');
 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(item => item[1]);
@@ -179,7 +187,7 @@ for (const url of urls) {
   assert(!/<meta[^>]*name="robots"[^>]*noindex/i.test(html), pathname);
   assert(!html.includes('googletagmanager.com/gtag/js'), 'carregador inline: ' + pathname);
   assert(!/\bgtag\s*\(/.test(html), 'config inline: ' + pathname);
-  assert.equal((html.match(/src="[^"]*assets\/js\/analytics\.js\?v=2026121601"/g) || []).length, 1, 'analytics version: ' + pathname);
+  assert.equal((html.match(/src="[^"]*assets\/js\/analytics\.js\?v=2026122301"/g) || []).length, 1, 'analytics version: ' + pathname);
   assert.equal((html.match(/src="[^"]*assets\/js\/consent\.js[^"]*"/g) || []).length, 1, pathname);
   assert(html.indexOf('assets/js/consent.js') < html.indexOf('assets/js/analytics.js'), 'ordem do consentimento: ' + pathname);
   for (const script of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(script[1]);

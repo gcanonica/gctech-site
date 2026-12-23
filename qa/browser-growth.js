@@ -6,7 +6,7 @@ async page => {
     externalAnalytics.push(route.request().url());
     return route.abort();
   });
-  const paths = ['/', '/cftv/', '/redes-wifi/', '/computadores/', '/dispositivos/', '/empresas/', '/sites/', '/empresas/suporte-ti/', '/sites/criacao-de-sites/', '/sites/landing-page/', '/sites/portfolio/', '/sites/sites-sob-medida/', '/rio-branco-do-sul/', '/itaperucu/', '/almirante-tamandare/', '/colombo/', '/avaliacoes/', '/sobre/', '/politica-de-privacidade/', '/termos/'];
+  const paths = ['/', '/atendimento/', '/cftv/', '/redes-wifi/', '/computadores/', '/dispositivos/', '/empresas/', '/sites/', '/empresas/suporte-ti/', '/sites/criacao-de-sites/', '/sites/landing-page/', '/sites/portfolio/', '/sites/sites-sob-medida/', '/rio-branco-do-sul/', '/itaperucu/', '/almirante-tamandare/', '/colombo/', '/avaliacoes/', '/sobre/', '/politica-de-privacidade/', '/termos/'];
   for (const pathname of paths) {
     await page.setViewportSize({ width: 390, height: 844 });
     const response = await page.goto('http://127.0.0.1:8771' + pathname, { waitUntil: 'networkidle' });
@@ -15,10 +15,12 @@ async page => {
     check(await page.locator('script[src*="googletagmanager"]').count() === 0, pathname + ' loader local');
     check(await page.evaluate(() => typeof window.gtag) === 'undefined', pathname + ' gtag local');
     const toggle = page.locator('[data-menu-toggle]');
-    await toggle.click();
-    check(await toggle.getAttribute('aria-expanded') === 'true', pathname + ' abrir menu');
-    await page.locator('[data-mobile-menu] a').first().click();
-    check(await toggle.getAttribute('aria-expanded') === 'false', pathname + ' fechar menu');
+    if (await toggle.count()) {
+      await toggle.click();
+      check(await toggle.getAttribute('aria-expanded') === 'true', pathname + ' abrir menu');
+      await page.locator('[data-mobile-menu] a').first().click();
+      check(await toggle.getAttribute('aria-expanded') === 'false', pathname + ' fechar menu');
+    }
   }
   check(externalAnalytics.length === 0, 'Local tentou carregar Analytics');
   await page.goto('http://127.0.0.1:8771/', { waitUntil: 'networkidle' });

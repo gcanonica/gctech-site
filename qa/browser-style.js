@@ -15,6 +15,9 @@ async page => {
       const result = await page.evaluate(async () => {
         await document.fonts.ready;
         const get = selector => document.querySelector(selector);
+        if (get('main.lk')) {
+          return { hubOverflow: document.documentElement.scrollWidth > innerWidth };
+        }
         const logos = [...document.querySelectorAll('.brand img')];
         await Promise.all(logos.map(img => img.decode()));
         const style = selector => {
@@ -38,6 +41,10 @@ async page => {
           lead: style('.hero-copy, .service-lead').slice(2)
         };
       });
+      if (result.hubOverflow !== undefined) {
+        if (result.hubOverflow) errors.push([width, path, 'overflow']);
+        continue;
+      }
       reference ??= result;
       for (const key of Object.keys(result)) {
         if (JSON.stringify(result[key]) !== JSON.stringify(reference[key])) errors.push([width, path, key]);

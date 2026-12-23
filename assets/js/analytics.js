@@ -52,6 +52,7 @@
   }
 
   function locationName(link) {
+    if (link.closest(".lk-actions")) return "atendimento_hub";
     if (link.closest(".whatsapp-float, .whats-float")) return "floating";
     if (link.closest("header, .header, .mobile-nav")) return "navigation";
     if (link.closest("footer")) return "footer";
@@ -72,15 +73,19 @@
       (["api.whatsapp.com", "web.whatsapp.com", "whatsapp.com"].indexOf(destination.hostname) !== -1 && destination.searchParams.get("phone") === "5541995372084")
     );
     var isPhone = destination.protocol === "tel:" && destination.pathname === "+5541995372084";
+    var isReparoAgendar = destination.protocol === "https:" && destination.hostname === "app.reparohub.com" && destination.pathname.indexOf("/agendar") === 0;
+    var isReparoOS = destination.protocol === "https:" && destination.hostname === "app.reparohub.com" && destination.pathname.indexOf("/login") === 0;
     var parameters = { link_location: locationName(link), service_name: serviceMatch ? serviceMatch[1] : "general" };
 
     if (isWhatsApp) {
       window.gtag("event", "click_whatsapp", parameters);
     }
     if (isPhone) window.gtag("event", "phone_click", parameters);
+    if (isReparoAgendar) window.gtag("event", "click_agendar_visita", parameters);
+    if (isReparoOS) window.gtag("event", "click_acompanhar_os", parameters);
   });
 
-  var serviceMatch = window.location.pathname.match(/^\/(cftv|redes-wifi|computadores|dispositivos|empresas|sites|almirante-tamandare|colombo|itaperucu|rio-branco-do-sul)(?:\/|$)/);
+  var serviceMatch = window.location.pathname.match(/^\/(atendimento|cftv|redes-wifi|computadores|dispositivos|empresas|sites|almirante-tamandare|colombo|itaperucu|rio-branco-do-sul)(?:\/|$)/);
   if (serviceMatch) {
     window.gtag("event", "service_page_view", {
       service_path: window.location.pathname,
