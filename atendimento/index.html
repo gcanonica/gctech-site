@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#08090a">
+  <title>Atendimento GC Tech: agendar visita, orçamento e OS | GC Tech</title>
+  <meta name="description" content="Agende uma visita técnica, peça orçamento pelo WhatsApp ou acompanhe sua ordem de serviço da GC Tech em um só lugar.">
+  <link rel="canonical" href="https://gctech.pro/atendimento/">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta property="og:type" content="website"><meta property="og:title" content="Atendimento GC Tech"><meta property="og:description" content="Agende visita, peça orçamento ou acompanhe sua OS."><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://gctech.pro/atendimento/"><meta property="og:image" content="https://gctech.pro/assets/logo-original-transparent.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Atendimento GC Tech"><meta name="twitter:description" content="Agende visita, peça orçamento ou acompanhe sua OS."><meta name="twitter:image" content="https://gctech.pro/assets/logo-original-transparent.webp">
+  <link rel="stylesheet" href="../css/style.css?v=2026121401">
+  <style>
+    .lk { min-height: 100dvh; display: flex; flex-direction: column; width: min(440px, 100%); margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)); }
+    .lk-head { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+    .lk-head img { display: block; width: 64px; height: 64px; border-radius: 18px; background: var(--surface-raised); border: 1px solid var(--border); padding: 8px; }
+    .lk-head h1 { margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
+    .lk-head h1 strong { color: var(--blue-soft); }
+    .lk-head p { margin: 0; color: var(--muted-strong); font-size: 15px; }
+    .lk-actions { display: grid; gap: 12px; margin: 28px 0 20px; }
+    .lk-btn { display: grid; grid-template-columns: 44px 1fr 16px; align-items: center; gap: 14px; min-height: 72px; padding: 12px 16px; color: var(--text); text-decoration: none; background: var(--surface-raised); border: 1px solid var(--border-strong); border-radius: 16px; transition: transform .15s var(--ease), border-color .15s; -webkit-tap-highlight-color: transparent; }
+    .lk-btn:active { transform: scale(.98); }
+    .lk-btn:hover { border-color: var(--blue); }
+    .lk-btn:focus-visible { outline: 3px solid var(--blue-soft); outline-offset: 2px; }
+    .lk-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--surface-soft); color: var(--blue-soft); }
+    .lk-ico svg { width: 22px; height: 22px; }
+    .lk-btn b { display: block; font-size: 17px; line-height: 1.25; }
+    .lk-btn small { display: block; margin-top: 2px; color: var(--muted); font-size: 13.5px; line-height: 1.35; }
+    .lk-btn > svg { width: 16px; height: 16px; color: var(--muted); }
+    .lk-primary { background: #2563eb; border-color: #2563eb; }
+    .lk-primary:hover { border-color: var(--blue-soft); }
+    .lk-primary .lk-ico { background: #ffffff26; color: #fff; }
+    .lk-primary small, .lk-primary > svg { color: #fff; }
+    .lk-wa .lk-ico { color: var(--green); }
+    .lk-info { padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; font-size: 14px; color: var(--muted-strong); }
+    .lk-info dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0; }
+    .lk-info dt { color: var(--muted); }
+    .lk-info dd { margin: 0; }
+    .lk-info nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .lk-info nav a { color: var(--blue-soft); text-decoration: none; }
+    .lk-foot.footer-bottom { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; border-top: 0; gap: 6px 16px; margin-top: auto; padding-top: 20px; color: var(--muted); font-size: 12.5px; }
+    .lk-foot a, .lk-foot .cookie-settings { color: var(--muted); font-size: 12.5px; }
+  </style>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@graph": [
+    { "@type": "Organization", "@id": "https://gctech.pro/#organization", "name": "GC Tech", "url": "https://gctech.pro/", "logo": "https://gctech.pro/assets/logo-original-transparent.webp", "telephone": "+5541995372084", "sameAs": ["https://www.instagram.com/gctech.pro"] },
+    { "@type": "WebSite", "@id": "https://gctech.pro/#website", "url": "https://gctech.pro/", "name": "GC Tech", "inLanguage": "pt-BR", "publisher": { "@id": "https://gctech.pro/#organization" } },
+    { "@type": "WebPage", "@id": "https://gctech.pro/atendimento/#webpage", "url": "https://gctech.pro/atendimento/", "name": "Atendimento GC Tech", "inLanguage": "pt-BR", "isPartOf": { "@id": "https://gctech.pro/#website" }, "about": { "@id": "https://gctech.pro/#organization" } },
+    { "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Início", "item": "https://gctech.pro/" }, { "@type": "ListItem", "position": 2, "name": "Atendimento", "item": "https://gctech.pro/atendimento/" }] }
+  ] }
+  </script>
+</head>
+<body>
+  <main class="lk" id="conteudo">
+    <header class="lk-head">
+      <a href="/" aria-label="GC Tech — site"><img src="../assets/logo-original-transparent.webp" alt="Logo GC Tech" width="64" height="64" decoding="async"></a>
+      <h1>GC <strong>Tech</strong></h1>
+      <p>Assistência técnica em Rio Branco do Sul e região</p>
+    </header>
+
+    <nav class="lk-actions" aria-label="Atendimento">
+      <a class="lk-btn lk-primary" href="https://app.reparohub.com/agendar/gc-tech" target="_blank" rel="noopener">
+        <span class="lk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></span>
+        <span><b>Agendar visita técnica</b><small>Escolha o dia e o horário</small></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <a class="lk-btn lk-wa" href="https://wa.me/5541995372084?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento.%20Meu%20equipamento%20%C3%A9%20%5Btipo%2Fmodelo%5D%2C%20estou%20em%20%5Bcidade%5D%20e%20o%20problema%20%C3%A9%20%5Bdescrever%5D." target="_blank" rel="noopener">
+        <span class="lk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+        <span><b>Pedir orçamento</b><small>Pelo WhatsApp, com foto do problema</small></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <a class="lk-btn" href="https://app.reparohub.com/login" target="_blank" rel="noopener">
+        <span class="lk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11l2 2 4-4"/></svg></span>
+        <span><b>Acompanhar minha OS</b><small>Entre com sua conta no ReparoHub</small></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <a class="lk-btn lk-wa" href="https://wa.me/5541995372084?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">
+        <span class="lk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.1-4.7A9 9 0 1 1 21 12z"/></svg></span>
+        <span><b>Falar no WhatsApp</b><small>Dúvidas ou status da OS sem conta</small></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+
+    <section class="lk-info" aria-label="Informações">
+      <dl>
+        <dt>Horário</dt><dd>Seg a sex, 9h às 20h30<br>Sáb, 9h às 12h</dd>
+        <dt>Região</dt><dd>Rio Branco do Sul, Itaperuçu, Almirante Tamandaré e Colombo (bancada)</dd>
+        <dt>Telefone</dt><dd><a href="tel:+5541995372084">(41) 99537-2084</a></dd>
+      </dl>
+      <nav aria-label="Mais links"><a href="https://instagram.com/gctech.pro" target="_blank" rel="noopener">Instagram</a><a href="/">Site e serviços</a><a href="https://share.google/gNXhr9bjk9qwvq2wK" target="_blank" rel="noopener">Avaliar no Google</a></nav>
+    </section>
+
+    <footer class="lk-foot footer-bottom"><span>© <span data-year></span> GC Tech</span><a href="../politica-de-privacidade/">Privacidade</a><a href="../termos/">Termos</a></footer>
+  </main>
+  <script src="../assets/js/consent.js?v=2026100103" defer></script><script src="../assets/js/analytics.js?v=2026121601" defer></script><script src="../assets/js/site.js?v=2026121401" defer></script>
+</body>
+</html>
